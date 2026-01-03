@@ -1,0 +1,53 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="using:dev_orbit.Converters"
+             x:Class="dev_orbit.App"
+             RequestedThemeVariant="Default">
+    <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+    <Application.Styles>
+        <FluentTheme />
+        <StyleInclude Source="Styles/AppDefaultStyle.axaml"></StyleInclude>
+    </Application.Styles>
+
+    <!-- Theme Resources -->
+    <Application.Resources>
+        
+        <!-- Fonts -->
+        <FontFamily x:Key="Phosphor-Fill">avares://dev-orbit/Assets/Fonts/Phosphor-Fill.ttf#Phosphor-Fill</FontFamily>
+        
+        <!-- Converters -->
+        <converters:BoolToBackgroundConverter x:Key="BoolToBackgroundConverter"/>
+        <converters:EditButtonTextConverter x:Key="EditButtonTextConverter"/>
+        <converters:SidebarToggleIconConverter x:Key="SidebarToggleIconConverter"/>
+        <!-- Background Colors -->
+        <SolidColorBrush x:Key="PrimaryBackground">#0F111A</SolidColorBrush>
+        <SolidColorBrush x:Key="SidebarBackground">#14172D</SolidColorBrush>
+        <SolidColorBrush x:Key="HeaderBackground">#1A1D33</SolidColorBrush>
+        <SolidColorBrush x:Key="CardBackground">#1E2139</SolidColorBrush>
+        <SolidColorBrush x:Key="ChartBackground">#2A2D47</SolidColorBrush>
+        <SolidColorBrush x:Key="InputBackground">#252841</SolidColorBrush>
+
+        <!-- Text Colors -->
+        <SolidColorBrush x:Key="PrimaryText">#E8EBF7</SolidColorBrush>
+        <SolidColorBrush x:Key="SecondaryText">#9CA3C3</SolidColorBrush>
+        <SolidColorBrush x:Key="TertiaryText">#6B7299</SolidColorBrush>
+
+        <!-- Border Colors -->
+        <SolidColorBrush x:Key="BorderColor">#2A2E4D</SolidColorBrush>
+
+        <!-- Accent Colors -->
+        <SolidColorBrush x:Key="AccentBlue">#4A9EFF</SolidColorBrush>
+        <SolidColorBrush x:Key="AccentGreen">#00D9B5</SolidColorBrush>
+
+        <!-- Status Colors -->
+        <SolidColorBrush x:Key="SuccessColor">#00D47E</SolidColorBrush>
+        <SolidColorBrush x:Key="SuccessBackground">#0D3328</SolidColorBrush>
+        <SolidColorBrush x:Key="WarningColor">#FFB84D</SolidColorBrush>
+        <SolidColorBrush x:Key="WarningBackground">#3D2E1A</SolidColorBrush>
+
+        <!-- Hover/Active States -->
+        <SolidColorBrush x:Key="HoverBackground">#252841</SolidColorBrush>
+        <SolidColorBrush x:Key="ActiveItemBackground">#1E2139</SolidColorBrush>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,804 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:dev_orbit.ViewModels"
+        xmlns:md="clr-namespace:Markdown.Avalonia;assembly=Markdown.Avalonia"
+        mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="800"
+        x:Class="dev_orbit.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="DevOrbit"
+        Background="{DynamicResource PrimaryBackground}"
+        Width="1280" Height="800"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaChromeHints="NoChrome"
+        ExtendClientAreaTitleBarHeightHint="-1"
+        SystemDecorations="None">
+
+    <Grid RowDefinitions="Auto,*">
+        <!-- Custom Title Bar -->
+        <Border Grid.Row="0" Background="{DynamicResource HeaderBackground}"
+                Height="40" PointerPressed="OnTitleBarPointerPressed">
+            <Grid ColumnDefinitions="*,Auto">
+                <!-- Title -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12"
+                            VerticalAlignment="Center" Margin="16,0">
+                    <Border Width="24" Height="24" Background="{DynamicResource AccentBlue}"
+                            CornerRadius="4">
+                        <TextBlock Text="DO" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   FontSize="11" FontWeight="Bold" Foreground="White" />
+                    </Border>
+                    <TextBlock Text="DevOrbit" VerticalAlignment="Center"
+                               FontSize="13" FontWeight="SemiBold"
+                               Foreground="{DynamicResource PrimaryText}" />
+                    <!-- Divider -->
+                    <Border Width="1"
+                            Height="20"
+                            Background="{DynamicResource BorderColor}"
+                            Margin="4,0" />
+
+                    <!-- Project Info -->
+                    <StackPanel Spacing="1" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Text="{Binding ActiveProjectName}"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource PrimaryText}" />
+
+                            <!-- ACTIVE Badge -->
+                            <Border Background="{DynamicResource SuccessBackground}"
+                                    CornerRadius="3"
+                                    Padding="4,1">
+                                <StackPanel Orientation="Horizontal" Spacing="4">
+                                    <Ellipse Width="5" Height="5"
+                                             Fill="{DynamicResource WarningColor}" />
+                                    <TextBlock Text="开发中"
+                                               FontSize="9"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource WarningColor}" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <TextBlock Text="{Binding ActiveProjectPath}"
+                                   FontSize="10"
+                                   Foreground="{DynamicResource TertiaryText}"
+                                   TextTrimming="CharacterEllipsis"
+                                   MaxWidth="420" />
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Window Control Buttons -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <!-- Action Icon Buttons -->
+                    <StackPanel Orientation="Horizontal" Spacing="8"
+                                VerticalAlignment="Center">
+                        <Button Width="46" Height="40"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                VerticalContentAlignment="Center"
+                                HorizontalContentAlignment="Center"
+                                ToolTip.Tip="打开">
+                            <TextBlock FontFamily="{StaticResource Phosphor-Fill}"
+                                       Text="&#xe256;" FontSize="16" />
+                        </Button>
+                        <Button Width="46" Height="40"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                VerticalContentAlignment="Center"
+                                HorizontalContentAlignment="Center"
+                                ToolTip.Tip="控制台">
+                            <TextBlock FontFamily="{StaticResource Phosphor-Fill}"
+                                       Text="&#xeae8;" FontSize="16" />
+                        </Button>
+                        <Button Width="46" Height="40"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                VerticalContentAlignment="Center"
+                                HorizontalContentAlignment="Center"
+                                ToolTip.Tip="导出项目">
+                            <TextBlock FontFamily="{StaticResource  Phosphor-Fill}"
+                                       Text="&#xeaf0;" FontSize="16" />
+                        </Button>
+                    </StackPanel>
+                    <!-- Divider -->
+                    <Border Width="1"
+                            Height="20"
+                            Background="{DynamicResource BorderColor}"
+                            Margin="4,0" />
+                    <Button Width="46" Height="40"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Click="OnMinimizeClick"
+                            VerticalContentAlignment="Center"
+                            HorizontalContentAlignment="Center">
+                        <TextBlock Text="─" FontSize="16"
+                                   Foreground="{DynamicResource SecondaryText}" />
+                    </Button>
+                    <Button Width="46" Height="40"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Click="OnMaximizeClick"
+                            VerticalContentAlignment="Center"
+                            HorizontalContentAlignment="Center">
+                        <TextBlock Text="□" FontSize="16"
+                                   Foreground="{DynamicResource SecondaryText}" />
+                    </Button>
+                    <Button Width="46" Height="40"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Click="OnCloseClick"
+                            VerticalContentAlignment="Center"
+                            HorizontalContentAlignment="Center">
+                        <Button.Styles>
+                            <Style Selector="Button:pointerover">
+                                <Setter Property="Background" Value="#C42B1C" />
+                            </Style>
+                        </Button.Styles>
+                        <TextBlock Text="✕" FontSize="16"
+                                   Foreground="{DynamicResource SecondaryText}" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="320" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Left Sidebar -->
+            <Border Grid.Column="0" Background="{DynamicResource SidebarBackground}"
+                    BorderBrush="{DynamicResource BorderColor}" BorderThickness="0,0,1,0"
+                    Width="{Binding SidebarWidth}">
+                <Border.Transitions>
+                    <Transitions>
+                        <DoubleTransition Property="Width" Duration="0:0:0.3" Easing="CubicEaseInOut" />
+                    </Transitions>
+                </Border.Transitions>
+                <Grid RowDefinitions="Auto,*,Auto">
+
+                    <!-- Projects List -->
+                    <ScrollViewer Grid.Row="1">
+                        <StackPanel Margin="12,16" Spacing="8">
+                            <!-- Add Project Button - Expanded -->
+                            <Button Classes="primary" Padding="10,8"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Center"
+                                    IsVisible="{Binding IsSidebarExpanded}">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <TextBlock Text="+" FontSize="14" VerticalAlignment="Center" />
+                                    <TextBlock Text="添加项目" FontSize="12" FontWeight="Medium" />
+                                </StackPanel>
+                            </Button>
+
+                            <!-- Add Project Button - Collapsed -->
+                            <Button Classes="primary" Padding="8"
+                                    HorizontalAlignment="Center"
+                                    IsVisible="{Binding IsSidebarCollapsed}">
+                                <TextBlock Text="+" FontSize="16" FontWeight="Bold" />
+                            </Button>
+
+                            <!-- Separator -->
+                            <Border Height="1" Background="{DynamicResource BorderColor}" Margin="0,4"
+                                    IsVisible="{Binding IsSidebarExpanded}" />
+
+                            <!-- Project Items - Expanded -->
+                            <ItemsControl ItemsSource="{Binding Projects}"
+                                          IsVisible="{Binding IsSidebarExpanded}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Padding="8" Margin="0,2" CornerRadius="6"
+                                                Background="{Binding IsActive, Converter={StaticResource BoolToBackgroundConverter}}">
+                                            <StackPanel Spacing="4">
+                                                <TextBlock Text="{Binding Name}" FontSize="13"
+                                                           Foreground="{DynamicResource PrimaryText}"
+                                                           FontWeight="Medium" />
+                                                <TextBlock Text="{Binding Path}" FontSize="11"
+                                                           Foreground="{DynamicResource TertiaryText}"
+                                                           TextTrimming="CharacterEllipsis" />
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <!-- Project Items - Collapsed (Icons only) -->
+                            <StackPanel Spacing="4" IsVisible="{Binding IsSidebarCollapsed}">
+                                <Border Width="40" Height="40" CornerRadius="6"
+                                        Background="{DynamicResource ActiveItemBackground}"
+                                        HorizontalAlignment="Center">
+                                    <TextBlock Text="📁" FontSize="20"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <Border Width="40" Height="40" CornerRadius="6"
+                                        HorizontalAlignment="Center">
+                                    <TextBlock Text="📁" FontSize="20"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               Opacity="0.6" />
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- Toggle Button -->
+                    <Border Grid.Row="2" Padding="12"
+                            BorderBrush="{DynamicResource BorderColor}" BorderThickness="0,1,0,0">
+                        <Button Background="Transparent"
+                                BorderThickness="0"
+                                HorizontalAlignment="Center"
+                                Padding="8"
+                                Click="OnToggleSidebarClick">
+                            <TextBlock
+                                Text="{Binding IsSidebarCollapsed, Converter={StaticResource SidebarToggleIconConverter}}"
+                                FontSize="16"
+                                Foreground="{DynamicResource SecondaryText}" />
+                        </Button>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Main Content Area -->
+            <Grid Grid.Column="1" RowDefinitions="*">
+
+                <!-- Content Area -->
+                <Grid Grid.Row="0" RowDefinitions="Auto,*">
+                    <!-- Tab Header -->
+                    <Border Grid.Row="0" Background="{DynamicResource SidebarBackground}"
+                            BorderBrush="{DynamicResource BorderColor}" BorderThickness="0,0,0,1"
+                            Padding="24,12">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <!-- Left: Library Title -->
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8"
+                                        VerticalAlignment="Center">
+                                <TextBlock FontFamily="{DynamicResource Phosphor-Fill}" Text="&#xe758;" FontSize="14"
+                                           VerticalAlignment="Center" />
+                                <TextBlock Text="项目文档" FontSize="13" FontWeight="Medium"
+                                           Foreground="{DynamicResource PrimaryText}"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+
+                            <!-- Right: Action Buttons -->
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12"
+                                        VerticalAlignment="Center">
+                                <Button Classes="primary" Padding="10,4" FontSize="11"
+                                        Click="OnEditToggleClick">
+                                    <TextBlock
+                                        Text="{Binding IsEditing, Converter={StaticResource EditButtonTextConverter}}" />
+                                </Button>
+                                <Button Content="AI" Classes="secondary" Padding="10,4" FontSize="11" />
+                                <Button Classes="secondary" Padding="10,4" ToolTip.Tip="保存">
+                                    <TextBlock FontFamily="{DynamicResource Phosphor-Fill}" Text="&#xe248;"
+                                               FontSize="14" />
+                                </Button>
+                                <Button Classes="secondary" Padding="8,4"
+                                        Click="OnToggleFullscreenClick"
+                                        ToolTip.Tip="全屏">
+                                    <TextBlock FontFamily="{DynamicResource Phosphor-Fill}" Text="&#xe0a2;"
+                                               FontSize="14" />
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Tab Content with Sidebar Navigation -->
+                    <Grid Grid.Row="1" ColumnDefinitions="200,*">
+                        <!-- Left Navigation Tree -->
+                        <Border Grid.Column="0" Background="{DynamicResource SidebarBackground}"
+                                BorderBrush="{DynamicResource BorderColor}" BorderThickness="0,0,1,0"
+                                Padding="16,20">
+                            <ScrollViewer>
+                                <StackPanel Spacing="8">
+                                    <!-- Add Document Button -->
+                                    <Button Classes="primary" Padding="10,8"
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Center">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <TextBlock Text="+" FontSize="14" FontWeight="Bold" />
+                                            <TextBlock Text="添加文档" FontSize="12" FontWeight="Medium" />
+                                        </StackPanel>
+                                    </Button>
+
+                                    <!-- Separator -->
+                                    <Border Height="1" Background="{DynamicResource BorderColor}" Margin="0,4" />
+
+                                    <!-- Architecture Overview -->
+                                    <Border Background="{DynamicResource ActiveItemBackground}"
+                                            CornerRadius="4" Padding="8,6">
+                                        <StackPanel Spacing="4">
+                                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                                <TextBlock Text="📘" FontSize="12" />
+                                                <TextBlock Text="Architecture Overview" FontSize="12"
+                                                           Foreground="{DynamicResource AccentBlue}"
+                                                           FontWeight="Medium" />
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- API Endpoints -->
+                                    <Border Padding="8,6" CornerRadius="4">
+                                        <StackPanel Spacing="4">
+                                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                                <TextBlock Text="📝" FontSize="12" />
+                                                <TextBlock Text="API Endpoints" FontSize="12"
+                                                           Foreground="{DynamicResource SecondaryText}"
+                                                           FontWeight="Medium" />
+                                            </StackPanel>
+                                            <!-- Sub-items -->
+                                            <StackPanel Margin="20,4,0,0" Spacing="4">
+                                                <TextBlock Text="Roles v2, 16" FontSize="11"
+                                                           Foreground="{DynamicResource TertiaryText}" />
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Database Schema -->
+                                    <Border Padding="8,6" CornerRadius="4">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <TextBlock Text="🗄️" FontSize="12" />
+                                            <TextBlock Text="Database Schema" FontSize="12"
+                                                       Foreground="{DynamicResource SecondaryText}"
+                                                       FontWeight="Medium" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Deployment Guide -->
+                                    <Border Padding="8,6" CornerRadius="4">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <TextBlock Text="🚀" FontSize="12" />
+                                            <TextBlock Text="Deployment Guide" FontSize="12"
+                                                       Foreground="{DynamicResource SecondaryText}"
+                                                       FontWeight="Medium" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Testing Strategy -->
+                                    <Border Padding="8,6" CornerRadius="4">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <TextBlock Text="🧪" FontSize="12" />
+                                            <TextBlock Text="Testing Strategy" FontSize="12"
+                                                       Foreground="{DynamicResource SecondaryText}"
+                                                       FontWeight="Medium" />
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Border>
+
+                        <!-- Main Content Area -->
+                        <Grid Grid.Column="1">
+                            <!-- Preview View (Default) -->
+                            <md:MarkdownScrollViewer IsVisible="{Binding IsNotEditing}"
+                                                     Source="{Binding MarkdownContent}"
+                                                     Margin="32,24" />
+
+                            <!-- Edit View -->
+                            <TextBox AcceptsReturn="True"
+                                     TextWrapping="Wrap"
+                                     Background="{DynamicResource InputBackground}"
+                                     BorderThickness="0"
+                                     Padding="32,24"
+                                     FontFamily="Consolas,Courier New,monospace"
+                                     FontSize="13"
+                                     Foreground="{DynamicResource PrimaryText}"
+                                     Text="{Binding MarkdownContent}"
+                                     IsVisible="{Binding IsEditing}"
+                                     Watermark="Enter your markdown content here..." />
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </Grid>
+
+            <!-- Right Sidebar -->
+            <Border Grid.Column="2" Background="{DynamicResource SidebarBackground}"
+                    BorderBrush="{DynamicResource BorderColor}" BorderThickness="1,0,0,0">
+                <Grid RowDefinitions="6*,2*,2*" Margin="16,16,16,16">
+                    <Grid.Styles>
+                        <Style Selector="Border.widget">
+                            <Setter Property="Background" Value="{DynamicResource CardBackground}" />
+                            <Setter Property="CornerRadius" Value="8" />
+                            <Setter Property="Padding" Value="16" />
+                        </Style>
+                    </Grid.Styles>
+
+                    <!-- Repository Activity -->
+                    <Border Grid.Row="0" Classes="widget" Margin="0,0,0,10">
+                        <ScrollViewer>
+                            <StackPanel Spacing="12">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8">
+                                        <TextBlock FontFamily="{DynamicResource Phosphor-Fill}" Text="&#xe576;"
+                                                   FontSize="14" />
+                                        <TextBlock Text="版本控制" FontSize="14" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource PrimaryText}" />
+                                    </StackPanel>
+                                    <Button Grid.Column="1" Content="CHANGES"
+                                            Background="{DynamicResource WarningBackground}"
+                                            Foreground="{DynamicResource WarningColor}"
+                                            Padding="8,4" FontSize="11" FontWeight="SemiBold" CornerRadius="4" />
+                                </Grid>
+
+                                <TextBlock FontSize="11" Foreground="{DynamicResource TertiaryText}">
+                                    <Run Text="feature/payment-v2" />
+                                    <Run Text=" • " />
+                                    <Run Text="⏱ 10 mins ago" />
+                                </TextBlock>
+
+                                <!-- Commit List -->
+                                <ItemsControl ItemsSource="{Binding RecentCommits}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Padding="0,8" BorderBrush="{DynamicResource BorderColor}"
+                                                    BorderThickness="0,0,0,1">
+                                                <StackPanel Spacing="6">
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <TextBlock Text="●" FontSize="10"
+                                                                   Foreground="{DynamicResource AccentGreen}"
+                                                                   VerticalAlignment="Center" />
+                                                        <TextBlock Text="{Binding Message}" FontSize="12"
+                                                                   Foreground="{DynamicResource PrimaryText}" />
+                                                    </StackPanel>
+                                                    <Grid ColumnDefinitions="Auto,*,Auto">
+                                                        <TextBlock Grid.Column="0" Text="👤" FontSize="10"
+                                                                   Margin="0,0,4,0" />
+                                                        <TextBlock Grid.Column="1" Text="{Binding Author}"
+                                                                   FontSize="11"
+                                                                   Foreground="{DynamicResource TertiaryText}" />
+                                                        <TextBlock Grid.Column="2" FontSize="11"
+                                                                   Foreground="{DynamicResource TertiaryText}">
+                                                            <Run Text="✓" />
+                                                            <Run Text="{Binding RelativeTime}" />
+                                                        </TextBlock>
+                                                    </Grid>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <TextBlock Text="Older commits..." FontSize="11"
+                                           Foreground="{DynamicResource TertiaryText}"
+                                           FontStyle="Italic" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+
+                    <!-- Disk Usage -->
+                    <Border Grid.Row="1" Classes="widget" Margin="0,0,0,10">
+                        <StackPanel Spacing="10">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8">
+                                    <TextBlock FontFamily="{DynamicResource Phosphor-Fill}" Text="&#xe564;"
+                                               FontSize="14" VerticalAlignment="Center" />
+                                    <TextBlock Text="占用情况" FontSize="14" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource PrimaryText}" />
+                                </StackPanel>
+                                <TextBlock Grid.Column="1" FontSize="10"
+                                           Foreground="{DynamicResource TertiaryText}">
+                                    <Run Text="{Binding TotalDiskUsageMB}" />
+                                    <Run Text=" MB" />
+                                </TextBlock>
+                            </Grid>
+
+                            <!-- Chart and Legend Side by Side - Centered -->
+                            <Grid ColumnDefinitions="70,*" HorizontalAlignment="Center" MaxWidth="240">
+                                <!-- Pie Chart -->
+                                <Canvas Grid.Column="0" Width="70" Height="70">
+                                    <!-- Background Circle -->
+                                    <Ellipse Width="70" Height="70" Canvas.Left="0" Canvas.Top="0"
+                                             Fill="{DynamicResource ChartBackground}" />
+
+                                    <!-- CODE: 26.7% (96°) - Blue -->
+                                    <Path Fill="#4A9EFF" Canvas.Left="0" Canvas.Top="0">
+                                        <Path.Data>
+                                            <PathGeometry>
+                                                <PathFigure StartPoint="35,35">
+                                                    <LineSegment Point="35,0" />
+                                                    <ArcSegment Size="35,35" Point="61.8,13.5"
+                                                                SweepDirection="Clockwise" IsLargeArc="False" />
+                                                    <LineSegment Point="35,35" />
+                                                </PathFigure>
+                                            </PathGeometry>
+                                        </Path.Data>
+                                    </Path>
+
+                                    <!-- IMAGE: 11.1% (40°) - Green -->
+                                    <Path Fill="#00D9B5" Canvas.Left="0" Canvas.Top="0">
+                                        <Path.Data>
+                                            <PathGeometry>
+                                                <PathFigure StartPoint="35,35">
+                                                    <LineSegment Point="61.8,13.5" />
+                                                    <ArcSegment Size="35,35" Point="68.9,30.1"
+                                                                SweepDirection="Clockwise" IsLargeArc="False" />
+                                                    <LineSegment Point="35,35" />
+                                                </PathFigure>
+                                            </PathGeometry>
+                                        </Path.Data>
+                                    </Path>
+
+                                    <!-- CONFIG: 1.1% (4°) - Orange -->
+                                    <Path Fill="#FFB84D" Canvas.Left="0" Canvas.Top="0">
+                                        <Path.Data>
+                                            <PathGeometry>
+                                                <PathFigure StartPoint="35,35">
+                                                    <LineSegment Point="68.9,30.1" />
+                                                    <ArcSegment Size="35,35" Point="69.7,32.8"
+                                                                SweepDirection="Clockwise" IsLargeArc="False" />
+                                                    <LineSegment Point="35,35" />
+                                                </PathFigure>
+                                            </PathGeometry>
+                                        </Path.Data>
+                                    </Path>
+
+                                    <!-- OTHER: 61.1% (220°) - Gray -->
+                                    <Path Fill="#6B7280" Canvas.Left="0" Canvas.Top="0">
+                                        <Path.Data>
+                                            <PathGeometry>
+                                                <PathFigure StartPoint="35,35">
+                                                    <LineSegment Point="69.7,32.8" />
+                                                    <ArcSegment Size="35,35" Point="35,0"
+                                                                SweepDirection="Clockwise" IsLargeArc="True" />
+                                                    <LineSegment Point="35,35" />
+                                                </PathFigure>
+                                            </PathGeometry>
+                                        </Path.Data>
+                                    </Path>
+                                </Canvas>
+
+                                <!-- Legend - 2x2 Grid -->
+                                <Grid Grid.Column="1" Margin="10,0,0,0"
+                                      ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" VerticalAlignment="Center">
+                                    <!-- CODE -->
+                                    <StackPanel Grid.Row="0" Grid.Column="0" Spacing="1">
+                                        <StackPanel Orientation="Horizontal" Spacing="4">
+                                            <Ellipse Width="6" Height="6" Fill="#4A9EFF" />
+                                            <TextBlock Text="CODE" FontSize="9" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource SecondaryText}" />
+                                        </StackPanel>
+                                        <TextBlock Text="120 MB" FontSize="11" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource PrimaryText}" Margin="10,0,0,0" />
+                                    </StackPanel>
+
+                                    <!-- IMAGE -->
+                                    <StackPanel Grid.Row="0" Grid.Column="1" Spacing="1">
+                                        <StackPanel Orientation="Horizontal" Spacing="4">
+                                            <Ellipse Width="6" Height="6" Fill="#00D9B5" />
+                                            <TextBlock Text="IMAGE" FontSize="9" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource SecondaryText}" />
+                                        </StackPanel>
+                                        <TextBlock Text="50 MB" FontSize="11" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource PrimaryText}" Margin="10,0,0,0" />
+                                    </StackPanel>
+
+                                    <!-- CONFIG -->
+                                    <StackPanel Grid.Row="1" Grid.Column="0" Spacing="1" Margin="0,6,0,0">
+                                        <StackPanel Orientation="Horizontal" Spacing="4">
+                                            <Ellipse Width="6" Height="6" Fill="#FFB84D" />
+                                            <TextBlock Text="CONFIG" FontSize="9" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource SecondaryText}" />
+                                        </StackPanel>
+                                        <TextBlock Text="5 MB" FontSize="11" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource PrimaryText}" Margin="10,0,0,0" />
+                                    </StackPanel>
+
+                                    <!-- OTHER -->
+                                    <StackPanel Grid.Row="1" Grid.Column="1" Spacing="1" Margin="0,6,0,0">
+                                        <StackPanel Orientation="Horizontal" Spacing="4">
+                                            <Ellipse Width="6" Height="6" Fill="#6B7280" />
+                                            <TextBlock Text="OTHER" FontSize="9" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource SecondaryText}" />
+                                        </StackPanel>
+                                        <TextBlock Text="275 MB" FontSize="11" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource PrimaryText}" Margin="10,0,0,0" />
+                                    </StackPanel>
+                                </Grid>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Encrypted Vault -->
+                    <Border Grid.Row="2" Classes="widget">
+                        <Grid RowDefinitions="Auto,*">
+                            <!-- Header -->
+                            <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8">
+                                <TextBlock FontFamily="{DynamicResource Phosphor-Fill}"
+                                           Text="&#xe2fe;" FontSize="14" />
+                                <TextBlock Text="环境信息" FontSize="14" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource PrimaryText}" />
+                            </StackPanel>
+
+                            <!-- Content -->
+                            <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center"
+                                        Spacing="6">
+                                <!-- PIN Input -->
+                                <Border Background="{DynamicResource InputBackground}"
+                                        BorderBrush="{DynamicResource BorderColor}"
+                                        BorderThickness="1"
+                                        CornerRadius="4"
+                                        Padding="1"
+                                        Margin="0, 5"
+                                        Width="140"
+                                        Height="30"
+                                        VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <TextBox 
+                                        Watermark="•••••••"
+                                             HorizontalContentAlignment="Center"
+                                             VerticalAlignment="Center"
+                                             Background="Transparent"
+                                             BorderThickness="0"
+                                             Foreground="{DynamicResource PrimaryText}"
+                                             FontSize="14"
+                                             PasswordChar="•" />
+                                </Border>
+
+                                <!-- Unlock Button -->
+                                <Button Width="140"
+                                        Background="{DynamicResource AccentBlue}"
+                                        Foreground="White"
+                                        Padding="6,5"
+                                        CornerRadius="4"
+                                        HorizontalContentAlignment="Center"
+                                        FontWeight="SemiBold"
+                                        FontSize="11">
+                                    <StackPanel Orientation="Horizontal" Spacing="4">
+                                        <TextBlock FontFamily="{DynamicResource Phosphor-Fill}" Text="&#xe300;" FontSize="11" />
+                                        <TextBlock Text="查看" FontSize="11" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Fullscreen Library Overlay -->
+        <Border Grid.Row="0" Grid.RowSpan="2"
+                Background="{DynamicResource PrimaryBackground}"
+                IsVisible="{Binding IsLibraryFullscreen}"
+                ZIndex="100">
+            <Grid RowDefinitions="Auto,*">
+                <!-- Fullscreen Toolbar -->
+                <Border Grid.Row="0" Background="{DynamicResource HeaderBackground}"
+                        BorderBrush="{DynamicResource BorderColor}" BorderThickness="0,0,0,1"
+                        Height="50" Padding="24,0">
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <!-- Left: Library Title -->
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10"
+                                    VerticalAlignment="Center">
+                            <TextBlock Text="📚" FontSize="16" />
+                            <TextBlock Text="Library" FontSize="14" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource PrimaryText}" />
+                        </StackPanel>
+
+                        <!-- Right: Action Buttons -->
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="12"
+                                    VerticalAlignment="Center">
+                            <Button Classes="primary" Padding="12,6" FontSize="11"
+                                    Click="OnToggleSplitViewClick">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <TextBlock Text="⚏" FontSize="12" />
+                                    <TextBlock Text="SPLIT" FontSize="11" FontWeight="SemiBold" />
+                                </StackPanel>
+                            </Button>
+                            <Button Content="AI REPORT" Classes="secondary" Padding="12,6" FontSize="11" />
+                            <Button Content="SAVE" Classes="secondary" Padding="12,6" FontSize="11" />
+                            <Button Classes="secondary" Padding="8,6"
+                                    ToolTip.Tip="Add Document">
+                                <TextBlock Text="+" FontSize="16" />
+                            </Button>
+                            <Button Classes="secondary" Padding="8,6"
+                                    Click="OnToggleFullscreenClick"
+                                    ToolTip.Tip="Exit Fullscreen">
+                                <TextBlock Text="⛶" FontSize="14" />
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Fullscreen Content -->
+                <Grid Grid.Row="1" ColumnDefinitions="200,*">
+                    <!-- Left: Document Tree -->
+                    <Border Grid.Column="0" Background="{DynamicResource SidebarBackground}"
+                            BorderBrush="{DynamicResource BorderColor}" BorderThickness="0,0,1,0"
+                            Padding="16,20">
+                        <ScrollViewer>
+                            <StackPanel Spacing="8">
+                                <!-- Architecture Overview -->
+                                <Border Background="{DynamicResource ActiveItemBackground}"
+                                        CornerRadius="4" Padding="10,8">
+                                    <StackPanel Spacing="4">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <TextBlock Text="📘" FontSize="12" />
+                                            <TextBlock Text="Architecture Overview" FontSize="12"
+                                                       Foreground="{DynamicResource AccentBlue}"
+                                                       FontWeight="Medium" />
+                                        </StackPanel>
+                                        <TextBlock Text="2024-05-19" FontSize="10"
+                                                   Foreground="{DynamicResource TertiaryText}"
+                                                   Margin="18,0,0,0" />
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- API Endpoints -->
+                                <Border Padding="10,8" CornerRadius="4">
+                                    <StackPanel Spacing="4">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <TextBlock Text="📝" FontSize="12" />
+                                            <TextBlock Text="API Endpoints" FontSize="12"
+                                                       Foreground="{DynamicResource SecondaryText}"
+                                                       FontWeight="Medium" />
+                                        </StackPanel>
+                                        <TextBlock Text="2024-05-18" FontSize="10"
+                                                   Foreground="{DynamicResource TertiaryText}"
+                                                   Margin="18,0,0,0" />
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Database Schema -->
+                                <Border Padding="10,8" CornerRadius="4">
+                                    <StackPanel Spacing="4">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <TextBlock Text="🗄️" FontSize="12" />
+                                            <TextBlock Text="Database Schema" FontSize="12"
+                                                       Foreground="{DynamicResource SecondaryText}"
+                                                       FontWeight="Medium" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+
+                    <!-- Right: Content Area with Split View -->
+                    <Grid Grid.Column="1">
+                        <!-- Split View: Editor + Preview -->
+                        <Grid ColumnDefinitions="*,*" IsVisible="{Binding IsSplitViewEnabled}">
+                            <!-- Left: Editor -->
+                            <Border Grid.Column="0" Background="{DynamicResource CardBackground}"
+                                    BorderBrush="{DynamicResource BorderColor}" BorderThickness="0,0,1,0">
+                                <Grid RowDefinitions="Auto,*">
+                                    <Border Grid.Row="0" Background="{DynamicResource HeaderBackground}"
+                                            Padding="24,12" BorderBrush="{DynamicResource BorderColor}"
+                                            BorderThickness="0,0,0,1">
+                                        <TextBlock Text="Architecture Overview" FontSize="16" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource PrimaryText}" />
+                                    </Border>
+                                    <TextBox Grid.Row="1"
+                                             AcceptsReturn="True"
+                                             TextWrapping="Wrap"
+                                             Background="Transparent"
+                                             BorderThickness="0"
+                                             Padding="24,20"
+                                             FontFamily="Consolas,Courier New,monospace"
+                                             FontSize="13"
+                                             Foreground="{DynamicResource PrimaryText}"
+                                             Text="{Binding MarkdownContent}"
+                                             Watermark="Enter your markdown content here..." />
+                                </Grid>
+                            </Border>
+
+                            <!-- Right: Preview -->
+                            <Border Grid.Column="1" Background="{DynamicResource PrimaryBackground}">
+                                <md:MarkdownScrollViewer Source="{Binding MarkdownContent}"
+                                                         Margin="32,24" />
+                            </Border>
+                        </Grid>
+
+                        <!-- Single View: Preview Only -->
+                        <Border IsVisible="{Binding IsSingleView}"
+                                Background="{DynamicResource PrimaryBackground}">
+                            <md:MarkdownScrollViewer Source="{Binding MarkdownContent}"
+                                                     Margin="48,32"
+                                                     MaxWidth="900"
+                                                     HorizontalAlignment="Center" />
+                        </Border>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
