@@ -1,0 +1,226 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:dev_orbit.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="550" d:DesignHeight="700"
+        x:Class="dev_orbit.AddProjectDialog"
+        x:DataType="vm:AddProjectDialogViewModel"
+        Title="Add Local Project"
+        Background="{DynamicResource CardBackground}"
+        Width="550" Height="700"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        SystemDecorations="None">
+
+    <Border Background="{DynamicResource CardBackground}"
+            BorderBrush="{DynamicResource BorderColor}"
+            BorderThickness="1"
+            CornerRadius="8">
+        <Grid RowDefinitions="Auto,*,Auto">
+            <!-- Header -->
+            <Border Grid.Row="0" Background="{DynamicResource HeaderBackground}"
+                    CornerRadius="8,8,0,0"
+                    Padding="24,16">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="+" FontSize="18" FontWeight="Bold"
+                                   Foreground="{DynamicResource AccentBlue}"
+                                   VerticalAlignment="Center" />
+                        <TextBlock Text="Add Local Project" FontSize="16" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource PrimaryText}"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                    <Button Grid.Column="2" Width="32" Height="32"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Click="OnCloseClick"
+                            VerticalContentAlignment="Center"
+                            HorizontalContentAlignment="Center">
+                        <TextBlock Text="✕" FontSize="16"
+                                   Foreground="{DynamicResource SecondaryText}" />
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Content -->
+            <ScrollViewer Grid.Row="1" Padding="24,20">
+                <StackPanel Spacing="20">
+                    <!-- Project Name -->
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="PROJECT NAME" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource SecondaryText}" />
+                        <TextBox Text="{Binding ProjectName}"
+                                 Watermark="e.g. My Awesome App"
+                                 Background="{DynamicResource InputBackground}"
+                                 BorderBrush="{DynamicResource AccentBlue}"
+                                 BorderThickness="1"
+                                 CornerRadius="4"
+                                 Padding="12,10"
+                                 FontSize="13" />
+                    </StackPanel>
+
+                    <!-- Local Path -->
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="LOCAL PATH" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource SecondaryText}" />
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBox Grid.Column="0"
+                                     Text="{Binding LocalPath}"
+                                     Watermark="/Users/username/projects/..."
+                                     Background="{DynamicResource InputBackground}"
+                                     BorderBrush="{DynamicResource BorderColor}"
+                                     BorderThickness="1"
+                                     CornerRadius="4,0,0,4"
+                                     Padding="12,10"
+                                     FontSize="13" />
+                            <Button Grid.Column="1"
+                                    Width="44"
+                                    VerticalAlignment="Stretch"
+                                    Background="{DynamicResource InputBackground}"
+                                    BorderBrush="{DynamicResource BorderColor}"
+                                    BorderThickness="1,1,1,1"
+                                    CornerRadius="0,4,4,0"
+                                    Click="OnBrowseFolderClick"
+                                    ToolTip.Tip="Browse for folder">
+                                <TextBlock FontFamily="{StaticResource Phosphor-Fill}"
+                                           Text="&#xe256;" FontSize="16"
+                                           Foreground="{DynamicResource SecondaryText}" />
+                            </Button>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- Description -->
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="DESCRIPTION" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource SecondaryText}" />
+                        <TextBox Text="{Binding Description}"
+                                 Watermark="Brief description of the project..."
+                                 AcceptsReturn="True"
+                                 TextWrapping="Wrap"
+                                 Background="{DynamicResource InputBackground}"
+                                 BorderBrush="{DynamicResource BorderColor}"
+                                 BorderThickness="1"
+                                 CornerRadius="4"
+                                 Padding="12,10"
+                                 MinHeight="80"
+                                 FontSize="13" />
+                    </StackPanel>
+
+                    <!-- Environment Configuration -->
+                    <StackPanel Spacing="12">
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6">
+                                <TextBlock FontFamily="{StaticResource Phosphor-Fill}"
+                                           Text="&#xe2ee;" FontSize="14"
+                                           Foreground="{DynamicResource AccentBlue}"
+                                           VerticalAlignment="Center" />
+                                <TextBlock Text="Environment Configuration" FontSize="13" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource PrimaryText}"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+                            <Button Grid.Column="2"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    Foreground="{DynamicResource AccentBlue}"
+                                    FontSize="12"
+                                    Padding="0"
+                                    Click="OnAddVariableClick"
+                                    Cursor="Hand">
+                                <Button.Styles>
+                                    <Style Selector="Button:pointerover /template/ ContentPresenter">
+                                        <Setter Property="Background" Value="Transparent" />
+                                    </Style>
+                                </Button.Styles>
+                                <StackPanel Orientation="Horizontal" Spacing="4">
+                                    <TextBlock Text="+" FontSize="14" FontWeight="Bold"
+                                               VerticalAlignment="Center" />
+                                    <TextBlock Text="Add Variable"
+                                               VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+
+                        <!-- Environment Variables List -->
+                        <ItemsControl ItemsSource="{Binding EnvironmentVariables}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="*,*,Auto" Margin="0,4">
+                                        <TextBox Grid.Column="0"
+                                                 Text="{Binding Name}"
+                                                 Watermark="Variable name"
+                                                 Background="{DynamicResource InputBackground}"
+                                                 BorderBrush="{DynamicResource BorderColor}"
+                                                 BorderThickness="1"
+                                                 CornerRadius="4"
+                                                 Padding="10,8"
+                                                 FontSize="12"
+                                                 Margin="0,0,8,0" />
+                                        <TextBox Grid.Column="1"
+                                                 Text="{Binding Value}"
+                                                 Watermark="Version (e.g. 17)"
+                                                 Background="{DynamicResource InputBackground}"
+                                                 BorderBrush="{DynamicResource BorderColor}"
+                                                 BorderThickness="1"
+                                                 CornerRadius="4"
+                                                 Padding="10,8"
+                                                 FontSize="12"
+                                                 Margin="0,0,8,0" />
+                                        <Button Grid.Column="2"
+                                                Width="36"
+                                                Height="36"
+                                                Background="Transparent"
+                                                BorderThickness="0"
+                                                Click="OnRemoveVariableClick"
+                                                CommandParameter="{Binding}"
+                                                ToolTip.Tip="Remove variable">
+                                            <TextBlock FontFamily="{StaticResource Phosphor-Fill}"
+                                                       Text="&#xe698;" FontSize="16"
+                                                       Foreground="{DynamicResource TertiaryText}" />
+                                        </Button>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Footer -->
+            <Border Grid.Row="2" Background="{DynamicResource HeaderBackground}"
+                    BorderBrush="{DynamicResource BorderColor}"
+                    BorderThickness="0,1,0,0"
+                    CornerRadius="0,0,8,8"
+                    Padding="24,16">
+                <Grid ColumnDefinitions="*,Auto,Auto">
+                    <Button Grid.Column="1"
+                            Content="Cancel"
+                            Background="Transparent"
+                            Foreground="{DynamicResource SecondaryText}"
+                            BorderThickness="0"
+                            Padding="20,10"
+                            FontSize="13"
+                            FontWeight="SemiBold"
+                            Click="OnCancelClick"
+                            Margin="0,0,12,0"
+                            Cursor="Hand" />
+                    <Button Grid.Column="2"
+                            Background="{DynamicResource AccentBlue}"
+                            Foreground="White"
+                            BorderThickness="0"
+                            CornerRadius="4"
+                            Padding="20,10"
+                            FontSize="13"
+                            FontWeight="SemiBold"
+                            Click="OnCreateProjectClick"
+                            Cursor="Hand">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock Text="+" FontSize="16" FontWeight="Bold" />
+                            <TextBlock Text="Create Project" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

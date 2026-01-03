@@ -1,0 +1,131 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:md="clr-namespace:Markdown.Avalonia;assembly=Markdown.Avalonia">
+
+    <!-- GitHub-style Markdown Theme -->
+
+    <!-- Headings -->
+    <Style Selector="md|MarkdownScrollViewer TextBlock.Heading1">
+        <Setter Property="FontSize" Value="32"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryText}"/>
+        <Setter Property="Margin" Value="0,24,0,16"/>
+    </Style>
+
+    <Style Selector="md|MarkdownScrollViewer TextBlock.Heading2">
+        <Setter Property="FontSize" Value="24"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryText}"/>
+        <Setter Property="Margin" Value="0,24,0,16"/>
+    </Style>
+
+    <Style Selector="md|MarkdownScrollViewer TextBlock.Heading3">
+        <Setter Property="FontSize" Value="20"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryText}"/>
+        <Setter Property="Margin" Value="0,16,0,8"/>
+    </Style>
+
+    <Style Selector="md|MarkdownScrollViewer TextBlock.Heading4">
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryText}"/>
+        <Setter Property="Margin" Value="0,16,0,8"/>
+    </Style>
+
+    <!-- Normal Text -->
+    <Style Selector="md|MarkdownScrollViewer TextBlock">
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryText}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+
+    <!-- Code Inline -->
+    <Style Selector="md|MarkdownScrollViewer TextBlock.Code">
+        <Setter Property="Background" Value="#2D3139"/>
+        <Setter Property="Foreground" Value="#E06C75"/>
+        <Setter Property="Padding" Value="4,2"/>
+        <Setter Property="FontFamily" Value="Consolas,Courier New,monospace"/>
+        <Setter Property="FontSize" Value="13"/>
+    </Style>
+
+    <!-- Code Block Container -->
+    <Style Selector="md|MarkdownScrollViewer Border.CodeBlock">
+        <Setter Property="Background" Value="#1E2139"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Padding" Value="16"/>
+        <Setter Property="Margin" Value="0,0,0,16"/>
+    </Style>
+
+    <Style Selector="md|MarkdownScrollViewer Border.CodeBlock:pointerover">
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentBlue}"/>
+    </Style>
+
+    <!-- Code Block Text -->
+    <Style Selector="md|MarkdownScrollViewer Border.CodeBlock TextBlock">
+        <Setter Property="FontFamily" Value="Consolas,Courier New,monospace"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Foreground" Value="#ABB2BF"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+
+    <Style Selector="md|MarkdownScrollViewer Border.CodeBlock SelectableTextBlock">
+        <Setter Property="FontFamily" Value="Consolas,Courier New,monospace"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Foreground" Value="#ABB2BF"/>
+        <Setter Property="Background" Value="Transparent"/>
+    </Style>
+
+    <!-- Blockquote -->
+    <Style Selector="md|MarkdownScrollViewer Border.Quote">
+        <Setter Property="Background" Value="#1E2139"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentBlue}"/>
+        <Setter Property="BorderThickness" Value="4,0,0,0"/>
+        <Setter Property="Padding" Value="16,8"/>
+        <Setter Property="Margin" Value="0,0,0,16"/>
+        <Setter Property="CornerRadius" Value="0,4,4,0"/>
+    </Style>
+
+    <!-- Links -->
+    <Style Selector="md|MarkdownScrollViewer TextBlock.Hyperlink">
+        <Setter Property="Foreground" Value="{DynamicResource AccentBlue}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+
+    <Style Selector="md|MarkdownScrollViewer TextBlock.Hyperlink:pointerover">
+        <Setter Property="TextDecorations" Value="Underline"/>
+    </Style>
+
+    <!-- Horizontal Rule -->
+    <Style Selector="md|MarkdownScrollViewer Border.Rule">
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>
+        <Setter Property="BorderThickness" Value="0,0,0,2"/>
+        <Setter Property="Margin" Value="0,24,0,24"/>
+    </Style>
+
+    <!-- Table -->
+    <Style Selector="md|MarkdownScrollViewer Border.Table">
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Margin" Value="0,0,0,16"/>
+    </Style>
+
+    <!-- Strong/Bold -->
+    <Style Selector="md|MarkdownScrollViewer TextBlock.Strong">
+        <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+
+    <!-- Emphasis/Italic -->
+    <Style Selector="md|MarkdownScrollViewer TextBlock.Emphasis">
+        <Setter Property="FontStyle" Value="Italic"/>
+    </Style>
+
+    <!-- List Items -->
+    <Style Selector="md|MarkdownScrollViewer TextBlock.ListMarker">
+        <Setter Property="Foreground" Value="{DynamicResource AccentBlue}"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+</Styles>

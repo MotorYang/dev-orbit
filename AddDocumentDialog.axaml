@@ -1,0 +1,131 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="dev_orbit.AddDocumentDialog"
+        Title="Add Document"
+        Background="{DynamicResource CardBackground}"
+        Width="550"
+        Height="550"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        SystemDecorations="None">
+
+    <Border Background="{DynamicResource CardBackground}"
+            BorderBrush="{DynamicResource BorderColor}"
+            BorderThickness="1"
+            CornerRadius="8">
+        <Grid RowDefinitions="Auto,*,Auto">
+            <!-- Header -->
+            <Border Grid.Row="0" Background="{DynamicResource HeaderBackground}"
+                    CornerRadius="8,8,0,0"
+                    Padding="24,16">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="📘" FontSize="18" FontWeight="Bold"
+                                   VerticalAlignment="Center" />
+                        <TextBlock Text="Add Document" FontSize="16" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource PrimaryText}"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                    <Button Grid.Column="2" Width="32" Height="32"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Click="OnCancelClick"
+                            VerticalContentAlignment="Center"
+                            HorizontalContentAlignment="Center">
+                        <TextBlock Text="✕" FontSize="16"
+                                   Foreground="{DynamicResource SecondaryText}" />
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Content -->
+            <ScrollViewer Grid.Row="1" Padding="24,20">
+                <StackPanel Spacing="20">
+                    <!-- Document Title -->
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="DOCUMENT TITLE" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource SecondaryText}" />
+                        <TextBox Name="TitleTextBox"
+                                 Watermark="e.g. API Documentation"
+                                 Background="{DynamicResource InputBackground}"
+                                 BorderBrush="{DynamicResource AccentBlue}"
+                                 BorderThickness="1"
+                                 CornerRadius="4"
+                                 Padding="12,10"
+                                 FontSize="13" />
+                    </StackPanel>
+
+                    <!-- Document Icon -->
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="ICON (EMOJI)" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource SecondaryText}" />
+                        <TextBox Name="IconTextBox"
+                                 Watermark="📘"
+                                 Text="📘"
+                                 Background="{DynamicResource InputBackground}"
+                                 BorderBrush="{DynamicResource BorderColor}"
+                                 BorderThickness="1"
+                                 CornerRadius="4"
+                                 Padding="12,10"
+                                 FontSize="13"
+                                 MaxLength="2" />
+                    </StackPanel>
+
+                    <!-- Document Content -->
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="INITIAL CONTENT (MARKDOWN)" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource SecondaryText}" />
+                        <TextBox Name="ContentTextBox"
+                                 AcceptsReturn="True"
+                                 TextWrapping="Wrap"
+                                 Watermark="# Title&#x0a;&#x0a;Enter your markdown content here..."
+                                 Background="{DynamicResource InputBackground}"
+                                 BorderBrush="{DynamicResource BorderColor}"
+                                 BorderThickness="1"
+                                 CornerRadius="4"
+                                 Padding="12,10"
+                                 MinHeight="180"
+                                 FontSize="13"
+                                 FontFamily="Consolas,Courier New,monospace" />
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Footer -->
+            <Border Grid.Row="2" Background="{DynamicResource HeaderBackground}"
+                    BorderBrush="{DynamicResource BorderColor}"
+                    BorderThickness="0,1,0,0"
+                    CornerRadius="0,0,8,8"
+                    Padding="24,16">
+                <Grid ColumnDefinitions="*,Auto,Auto">
+                    <Button Grid.Column="1"
+                            Content="Cancel"
+                            Background="Transparent"
+                            Foreground="{DynamicResource SecondaryText}"
+                            BorderThickness="0"
+                            Padding="20,10"
+                            FontSize="13"
+                            FontWeight="SemiBold"
+                            Click="OnCancelClick"
+                            Margin="0,0,12,0"
+                            Cursor="Hand" />
+                    <Button Grid.Column="2"
+                            Background="{DynamicResource AccentBlue}"
+                            Foreground="White"
+                            BorderThickness="0"
+                            CornerRadius="4"
+                            Padding="20,10"
+                            FontSize="13"
+                            FontWeight="SemiBold"
+                            Click="OnCreateClick"
+                            Cursor="Hand">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock Text="+" FontSize="16" FontWeight="Bold" />
+                            <TextBlock Text="Create Document" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

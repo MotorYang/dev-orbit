@@ -1,0 +1,134 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="700"
+        x:Class="dev_orbit.TerminalWindow"
+        Title="DevOrbit Terminal"
+        Background="#0A0E1A"
+        Width="1000" Height="700"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaChromeHints="NoChrome"
+        ExtendClientAreaTitleBarHeightHint="-1"
+        SystemDecorations="None">
+
+    <Grid RowDefinitions="Auto,*">
+        <!-- Custom Title Bar -->
+        <Border Grid.Row="0" Background="#12161F"
+                Height="40" PointerPressed="OnTitleBarPointerPressed">
+            <Grid ColumnDefinitions="*,Auto">
+                <!-- Title -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12"
+                            VerticalAlignment="Center" Margin="16,0">
+                    <TextBlock FontFamily="{StaticResource Phosphor-Fill}"
+                               Text="&#xeae8;" FontSize="14"
+                               Foreground="#4A9EFF"
+                               VerticalAlignment="Center" />
+                    <TextBlock x:Name="TitlePath" Text="/Users/dev/work/ecommerce-api"
+                               VerticalAlignment="Center"
+                               FontSize="12" FontWeight="Normal"
+                               Foreground="#9CA3C3" />
+                    <TextBlock Text="—" VerticalAlignment="Center"
+                               FontSize="12"
+                               Foreground="#6B7299" />
+                    <TextBlock x:Name="TitleShell" Text="zsh"
+                               VerticalAlignment="Center"
+                               FontSize="12"
+                               Foreground="#9CA3C3" />
+                </StackPanel>
+
+                <!-- Window Control Buttons -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Width="46" Height="40"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            VerticalContentAlignment="Center"
+                            HorizontalContentAlignment="Center"
+                            ToolTip.Tip="复制"
+                            Click="OnCopyClick">
+                        <TextBlock FontFamily="{StaticResource Phosphor-Fill}"
+                                   Text="&#xe0f4;" FontSize="16"
+                                   Foreground="#9CA3C3" />
+                    </Button>
+                    <Button Width="46" Height="40"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Click="OnCloseClick"
+                            VerticalContentAlignment="Center"
+                            HorizontalContentAlignment="Center">
+                        <Button.Styles>
+                            <Style Selector="Button:pointerover">
+                                <Setter Property="Background" Value="#C42B1C" />
+                            </Style>
+                        </Button.Styles>
+                        <TextBlock Text="✕" FontSize="16"
+                                   Foreground="#9CA3C3" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Terminal Content -->
+        <Grid Grid.Row="1">
+            <ScrollViewer x:Name="TerminalScrollViewer"
+                          VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="20,16">
+                    <!-- Welcome Message -->
+                    <TextBlock x:Name="WelcomeText"
+                               Text="Welcome to DevOrbit Terminal v1.0.0"
+                               FontFamily="Consolas,Courier New,monospace"
+                               FontSize="13"
+                               Foreground="#E8EBF7"
+                               Margin="0,0,0,4" />
+
+                    <!-- Current Session -->
+                    <TextBlock x:Name="SessionText"
+                               Text="Current session: /Users/dev/work/ecommerce-api"
+                               FontFamily="Consolas,Courier New,monospace"
+                               FontSize="13"
+                               Foreground="#9CA3C3"
+                               Margin="0,0,0,16" />
+
+                    <!-- Terminal Output -->
+                    <ItemsControl x:Name="TerminalOutput">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}"
+                                           FontFamily="Consolas,Courier New,monospace"
+                                           FontSize="13"
+                                           Foreground="#E8EBF7"
+                                           TextWrapping="Wrap" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- Current Prompt Line -->
+                    <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,8,0,0">
+                        <TextBlock Text="→"
+                                   FontFamily="Consolas,Courier New,monospace"
+                                   FontSize="13"
+                                   Foreground="#00D9B5"
+                                   VerticalAlignment="Center" />
+                        <TextBlock x:Name="PromptPath"
+                                   Text="~ecommerce-api"
+                                   FontFamily="Consolas,Courier New,monospace"
+                                   FontSize="13"
+                                   Foreground="#00D9B5"
+                                   FontWeight="SemiBold"
+                                   VerticalAlignment="Center" />
+                        <TextBox x:Name="CommandInput"
+                                 Background="Transparent"
+                                 BorderThickness="0"
+                                 FontFamily="Consolas,Courier New,monospace"
+                                 FontSize="13"
+                                 Foreground="#E8EBF7"
+                                 CaretBrush="#4A9EFF"
+                                 MinWidth="800"
+                                 VerticalAlignment="Center"
+                                 KeyDown="OnCommandKeyDown" />
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>

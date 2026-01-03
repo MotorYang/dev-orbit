@@ -8,6 +8,7 @@
     <Application.Styles>
         <FluentTheme />
         <StyleInclude Source="Styles/AppDefaultStyle.axaml"></StyleInclude>
+        <StyleInclude Source="Styles/MarkdownStyle.axaml"></StyleInclude>
     </Application.Styles>
 
     <!-- Theme Resources -->
@@ -20,6 +21,8 @@
         <converters:BoolToBackgroundConverter x:Key="BoolToBackgroundConverter"/>
         <converters:EditButtonTextConverter x:Key="EditButtonTextConverter"/>
         <converters:SidebarToggleIconConverter x:Key="SidebarToggleIconConverter"/>
+        <converters:BoolToEyeIconConverter x:Key="BoolToEyeIconConverter"/>
+        <converters:BoolToAccentConverter x:Key="BoolToAccentConverter"/>
         <!-- Background Colors -->
         <SolidColorBrush x:Key="PrimaryBackground">#0F111A</SolidColorBrush>
         <SolidColorBrush x:Key="SidebarBackground">#14172D</SolidColorBrush>

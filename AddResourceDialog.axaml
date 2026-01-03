@@ -1,0 +1,197 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="550" d:DesignHeight="600"
+        x:Class="dev_orbit.AddResourceDialog"
+        Title="Add Resource"
+        Background="{DynamicResource CardBackground}"
+        Width="550"
+        Height="600"
+        MaxHeight="700"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        SystemDecorations="None">
+
+    <Border Background="{DynamicResource CardBackground}"
+            BorderBrush="{DynamicResource BorderColor}"
+            BorderThickness="1"
+            CornerRadius="8">
+        <Grid RowDefinitions="Auto,*,Auto">
+            <!-- Header -->
+            <Border Grid.Row="0" Background="{DynamicResource HeaderBackground}"
+                    CornerRadius="8,8,0,0"
+                    Padding="24,16">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8">
+                        <TextBlock FontFamily="{StaticResource Phosphor-Fill}"
+                                   Text="&#xe674;" FontSize="18"
+                                   Foreground="{DynamicResource AccentBlue}"
+                                   VerticalAlignment="Center" />
+                        <TextBlock Text="Add Resource" FontSize="16" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource PrimaryText}"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                    <Button Grid.Column="2" Width="32" Height="32"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Click="OnCancelClick"
+                            VerticalContentAlignment="Center"
+                            HorizontalContentAlignment="Center">
+                        <TextBlock Text="✕" FontSize="16"
+                                   Foreground="{DynamicResource SecondaryText}" />
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Content -->
+            <ScrollViewer Grid.Row="1" Padding="24,20">
+                <StackPanel Spacing="20">
+                    <!-- Resource Type -->
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="RESOURCE TYPE" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource SecondaryText}" />
+                        <ComboBox Name="TypeComboBox"
+                                  Background="{DynamicResource InputBackground}"
+                                  BorderBrush="{DynamicResource AccentBlue}"
+                                  BorderThickness="1"
+                                  CornerRadius="4"
+                                  Padding="12,10"
+                                  Foreground="{DynamicResource PrimaryText}"
+                                  HorizontalAlignment="Stretch"
+                                  SelectedIndex="0">
+                            <ComboBoxItem Content="DATABASE" />
+                            <ComboBoxItem Content="REDIS" />
+                            <ComboBoxItem Content="API" />
+                            <ComboBoxItem Content="SERVER" />
+                            <ComboBoxItem Content="OTHER" />
+                        </ComboBox>
+                    </StackPanel>
+
+                    <!-- Resource Name -->
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="RESOURCE NAME" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource SecondaryText}" />
+                        <TextBox Name="NameTextBox"
+                                 Watermark="e.g. Dev Database"
+                                 Background="{DynamicResource InputBackground}"
+                                 BorderBrush="{DynamicResource BorderColor}"
+                                 BorderThickness="1"
+                                 CornerRadius="4"
+                                 Padding="12,10"
+                                 FontSize="13" />
+                    </StackPanel>
+
+                    <!-- Host -->
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="HOST ADDRESS" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource SecondaryText}" />
+                        <TextBox Name="HostTextBox"
+                                 Watermark="e.g. 192.168.1.10"
+                                 Background="{DynamicResource InputBackground}"
+                                 BorderBrush="{DynamicResource BorderColor}"
+                                 BorderThickness="1"
+                                 CornerRadius="4"
+                                 Padding="12,10"
+                                 FontSize="13" />
+                    </StackPanel>
+
+                    <!-- Port -->
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="PORT" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource SecondaryText}" />
+                        <TextBox Name="PortTextBox"
+                                 Watermark="e.g. 5432"
+                                 Background="{DynamicResource InputBackground}"
+                                 BorderBrush="{DynamicResource BorderColor}"
+                                 BorderThickness="1"
+                                 CornerRadius="4"
+                                 Padding="12,10"
+                                 FontSize="13" />
+                    </StackPanel>
+
+                    <!-- Username -->
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="USERNAME" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource SecondaryText}" />
+                        <TextBox Name="UsernameTextBox"
+                                 Watermark="e.g. admin"
+                                 Background="{DynamicResource InputBackground}"
+                                 BorderBrush="{DynamicResource BorderColor}"
+                                 BorderThickness="1"
+                                 CornerRadius="4"
+                                 Padding="12,10"
+                                 FontSize="13" />
+                    </StackPanel>
+
+                    <!-- Password -->
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="PASSWORD" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource SecondaryText}" />
+                        <TextBox Name="PasswordTextBox"
+                                 Watermark="Enter password"
+                                 Background="{DynamicResource InputBackground}"
+                                 BorderBrush="{DynamicResource BorderColor}"
+                                 BorderThickness="1"
+                                 CornerRadius="4"
+                                 Padding="12,10"
+                                 FontSize="13" />
+                    </StackPanel>
+
+                    <!-- Remarks -->
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="REMARKS" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource SecondaryText}" />
+                        <TextBox Name="RemarksTextBox"
+                                 Watermark="Add description or notes..."
+                                 Background="{DynamicResource InputBackground}"
+                                 BorderBrush="{DynamicResource BorderColor}"
+                                 BorderThickness="1"
+                                 CornerRadius="4"
+                                 Padding="12,10"
+                                 MinHeight="80"
+                                 FontSize="13"
+                                 AcceptsReturn="True"
+                                 TextWrapping="Wrap" />
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Footer -->
+            <Border Grid.Row="2" Background="{DynamicResource HeaderBackground}"
+                    BorderBrush="{DynamicResource BorderColor}"
+                    BorderThickness="0,1,0,0"
+                    CornerRadius="0,0,8,8"
+                    Padding="24,16">
+                <Grid ColumnDefinitions="*,Auto,Auto">
+                    <Button Grid.Column="1"
+                            Content="Cancel"
+                            Background="Transparent"
+                            Foreground="{DynamicResource SecondaryText}"
+                            BorderThickness="0"
+                            Padding="20,10"
+                            FontSize="13"
+                            FontWeight="SemiBold"
+                            Click="OnCancelClick"
+                            Margin="0,0,12,0"
+                            Cursor="Hand" />
+                    <Button Grid.Column="2"
+                            Background="{DynamicResource AccentBlue}"
+                            Foreground="White"
+                            BorderThickness="0"
+                            CornerRadius="4"
+                            Padding="20,10"
+                            FontSize="13"
+                            FontWeight="SemiBold"
+                            Click="OnAddClick"
+                            Cursor="Hand">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock Text="+" FontSize="16" FontWeight="Bold" />
+                            <TextBlock Text="Add Resource" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

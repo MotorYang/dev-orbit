@@ -1,0 +1,67 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:controls="using:dev_orbit.Controls"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="dev_orbit.Controls.CodeBlockWithCopy"
+             x:DataType="controls:CodeBlockWithCopy"
+             x:CompileBindings="True"
+             Name="Root">
+
+    <Border Background="#1E2139"
+            CornerRadius="6"
+            Margin="0,0,0,16">
+        <Grid RowDefinitions="Auto,*">
+            <!-- Header with Copy Button -->
+            <Border Grid.Row="0"
+                    Background="#252841"
+                    CornerRadius="6,6,0,0"
+                    Padding="12,8">
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Grid.Column="0"
+                               Text="{Binding #Root.Language}"
+                               FontSize="11"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource SecondaryText}"
+                               VerticalAlignment="Center"/>
+                    <Button Grid.Column="1"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Padding="8,4"
+                            Click="OnCopyClick"
+                            Cursor="Hand"
+                            ToolTip.Tip="复制代码">
+                        <Button.Styles>
+                            <Style Selector="Button:pointerover /template/ ContentPresenter">
+                                <Setter Property="Background" Value="#2D3139" />
+                            </Style>
+                        </Button.Styles>
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                            <TextBlock FontFamily="{StaticResource Phosphor-Fill}"
+                                       Text="&#xe1f8;"
+                                       FontSize="14"
+                                       Foreground="{DynamicResource AccentBlue}"
+                                       VerticalAlignment="Center" />
+                            <TextBlock x:Name="CopyButtonText"
+                                       Text="复制"
+                                       FontSize="11"
+                                       Foreground="{DynamicResource AccentBlue}"
+                                       VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Code Content -->
+            <Border Grid.Row="1" Padding="16">
+                <SelectableTextBlock x:Name="CodeTextBlock"
+                                    Text="{Binding #Root.Code}"
+                                    FontFamily="Consolas,Courier New,monospace"
+                                    FontSize="13"
+                                    Foreground="#ABB2BF"
+                                    TextWrapping="Wrap"/>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>
